@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="profil-card">
+    <h1 class="profil-nom">{{ traiteur.nomcomplet }}</h1>
+    <img class="profil-image" src="{{ traiteur.image.url }}" alt="{{ traiteur.nomcomplet }}">
+    <div class="profil-info">
+        <p><strong>Spécialités :</strong> {{ traiteur.specialites }}</p>
+        <p><strong>Description :</strong> {{ traiteur.description }}</p>
+        <p><strong>Adresse :</strong> {{ traiteur.adresse }}</p>
+        <p><strong>Téléphone :</strong> {{ traiteur.telephone }}</p>
+        <p><strong>Email :</strong> {{ traiteur.email }}</p>
+    </div>
+</div>
+{% endblock %}

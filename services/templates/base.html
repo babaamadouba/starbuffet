@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Star Buffet{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://kit.fontawesome.com/c0a30635fd.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- ===== HEADER / MENU ===== -->
+    <header>
+        <div class="menu">
+            <div class="logo">
+                <img src="{% static 'images/logo(2).png' %}" alt="L'image du logo">
+            </div>
+            <nav class="header-nav menubarre">
+                <ul>
+                    <li><a href="#Acceuil">Accueil</a></li>
+                    <li><a href="#Restaurants">Restaurants</a></li>
+                    <li><a href="#Cours">Cours de Cuisine</a></li>
+                    <li><a href="#Traiteurs">Traiteur</a></li>
+                    <li><a href="#Contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-btn inscription">
+                
+                <a href="{% url 'login' %}" class="btn btn1">Connexion</a>
+                <a href="{% url 'inscrire_utilisateur' %}" class="btn btn2">Inscription</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== BANNIERE ===== -->
+    <section class="section1">
+        <div class="transparent"></div>
+        <div class="description">
+            <h1 class="title">Nos Traiteurs</h1>
+            <span>Découvrez nos traiteurs professionnels pour vos événements, mariages, baptêmes et réceptions</span>
+        </div>
+    </section>
+
+    <!-- ===== CONTENU DYNAMIQUE ===== -->
+    <main>
+        {% block content %}
+        <!-- Le contenu spécifique à chaque page sera injecté ici -->
+        {% endblock %}
+    </main>
+     <section class="commande">
+        <div class="pret">
+            <h1>Vous etes traiteurs</h1>
+            <p>Rejoignez notre reseau et developpez votre activite evenementielle!</p>
+            <div>
+                
+                   <a href="{% url 'inscrire_traiteur' %}" class="btn-profil">Ajouter  traiteur</a>
+                   
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="pied-page">
+        <div class="pied-page-top">
+            <div class="propos">
+                <strong>A propos</strong>
+                <span>Qui sommes-nous</span>
+                <span>Contact</span>
+                <span>Mentions légales</span>
+                <span>Politique de confidentialité</span>
+            </div>
+            <div class="propos">
+                <strong>Services</strong>
+                <span>Traiteurs</span>
+                <span>Restaurants</span>
+                <span>Cours de Cuisine</span>
+            </div>
+            <div class="propos">
+                <strong>Espace Pro</strong>
+                <span>Devenir partenaire</span>
+                <span>Connexion</span>
+                <span>FAQ Professionnels</span>
+            </div>
+            <div class="propos">
+                <strong>Contact</strong>
+                <span>Star Buffet</span>
+                <span>Dakar, Sénégal</span>
+                <span>Tél: +221770000000</span>
+                <span>Email: contact@starbuff.com</span>
+                <span id="monSpan"><i class="fa-brands fa-facebook"></i> <i class="fa-brands fa-instagram"></i></span>
+            </div>
+        </div>
+        <div class="pied-page-bottom">
+            <p>&copy; 2025 Star Buffet. Tous droits réservés</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,1102 @@
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 90px;
+    padding: 0 50px;
+    background: #ffffff;
+    gap: 15%;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu img {
+    width: 90px;
+    height: 70px;
+}
+
+.menubarre ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+}
+
+.menubarre {
+    width: 45%;
+}
+
+.menubarre a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    color: rgba(0,0,0,0.65);
+    transition: color 0.2s;
+}
+
+.menubarre a:hover {
+    color: #e67e22;
+}
+
+.active {
+    color: #e67e22 !important;
+    border-bottom: 2px solid #e67e22;
+    padding-bottom: 6px;
+}
+
+a {
+    color: rgba(0, 0, 0, 0.72);
+}
+
+.inscription {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.inscription a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.inscription .btn1 {
+    padding: 9px 20px;
+    background: transparent;
+    color: #e67e22;
+    border: 1.5px solid #e67e22;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.inscription .btn1:hover {
+    background: #e67e22;
+    color: white;
+}
+
+.inscription .btn2 {
+    padding: 9px 20px;
+    background: #e67e22;
+    color: white;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.inscription .btn2:hover {
+    background: #cf6d17;
+}
+
+/* ===== BANNIERE ===== */
+.section1 {
+    position: relative;
+    background: url("../images/banner-caterers.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 60px;
+}
+
+.transparent {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(77, 36, 12, 0.85),
+        rgba(20, 5, 5, 0.92)
+    );
+    z-index: 1;
+}
+
+.description {
+    width: 55%;
+    z-index: 2;
+    text-align: center;
+}
+
+.description .title {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #FFB300;
+    letter-spacing: -0.5px;
+}
+
+.description span {
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ===== FILTRES ===== */
+.filtres-section {
+    background-color: #fef6ec;
+    padding: 22px 60px;
+    border-bottom: 1px solid rgba(230,126,34,0.10);
+}
+
+.filtres-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.filtres-titre {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-right: 10px;
+}
+
+.filtres-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filtre-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filtre-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.filtre-group select {
+    padding: 8px 14px;
+    border: 1.5px solid #e0d8d0;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+    color: #333;
+    min-width: 170px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: auto;
+}
+
+.filtre-group select:focus {
+    border-color: #e67e22;
+}
+
+.btn-filtrer {
+    padding: 9px 18px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+    height: 38px;
+}
+
+.btn-filtrer:hover { background: #cf6d17; }
+
+.btn-reinitialiser {
+    padding: 9px 18px;
+    background: white;
+    color: #555;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    height: 38px;
+}
+
+.btn-reinitialiser:hover {
+    background: #f5f5f5;
+    border-color: #bbb;
+}
+
+/* ===== LISTE TRAITEURS ===== */
+.traiteurs-section {
+    background-color: #fef6ec;
+    padding: 30px 60px 50px;
+}
+
+.traiteurs-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ===== CARTE ===== */
+.traiteur-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.07);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.traiteur-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+}
+
+/* ===== IMAGE GAUCHE ===== */
+.card-img-wrapper {
+    position: relative;
+    width: 200px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s;
+}
+
+.traiteur-card:hover .card-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+    background: #f0e8e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-placeholder i {
+    font-size: 36px;
+    color: #e67e22;
+    opacity: 0.3;
+}
+
+/* Badge Vérifié */
+.badge-verifie {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255,255,255,0.92);
+    color: #2e7d32;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-verifie i {
+    color: #2e7d32;
+    font-size: 11px;
+}
+
+/* ===== TEXTE MILIEU ===== */
+.traiteur-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 16px 20px;
+    min-width: 0;
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.exp {
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #333;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.traiteur-desc {
+    font-size: 13px;
+    color: #999;
+    font-style: italic;
+}
+
+.spec-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.spec-block strong {
+    font-size: 13px;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.specs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.spec-tag {
+    background: #f0ede8;
+    color: #555;
+    padding: 3px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tel {
+    font-size: 13px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 2px;
+}
+
+.tel i {
+    color: #555;
+    font-size: 12px;
+}
+
+/* ===== ACTIONS DROITE ===== */
+.traiteur-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 14px 18px;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.traiteur-note {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.etoile {
+    color: #f5a623;
+    font-size: 16px;
+}
+
+.btn-profil {
+    text-decoration: none;
+    background: #1a1a1a;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    border: none;
+}
+
+.btn-profil:hover {
+    background: #e67e22;
+    color: white;
+}
+
+/* ===== AUCUN ===== */
+.aucun {
+    text-align: center;
+    color: #bbb;
+    padding: 50px;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.aucun i {
+    font-size: 32px;
+    color: #e67e22;
+    opacity: 0.3;
+}
+
+/* ===== FOOTER ===== */
+.pied-page {
+    display: flex;
+    flex-direction: column;
+    background-color: #0d1526;
+}
+
+.pied-page-top {
+    padding: 60px 80px 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.propos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.propos strong {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.propos span {
+    color: rgba(255,255,255,0.42);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.propos span:hover { color: #e67e22; }
+
+.pied-page-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.25);
+    font-size: 13px;
+}
+
+#monSpan {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.fa-facebook,
+.fa-instagram {
+    color: rgba(255,255,255,0.4);
+    font-size: 16px;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.fa-facebook:hover { color: #3b5998; }
+.fa-instagram:hover { color: #e67e22; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .menu { padding: 0 20px; gap: 5%; }
+    .menubarre { display: none; }
+    .section1 { padding: 50px 24px; }
+    .description { width: 100%; text-align: center; }
+    .description .title { font-size: 26px; }
+    .filtres-section { padding: 18px 20px; }
+    .filtres-container { justify-content: flex-start; flex-direction: column; align-items: flex-start; }
+    .traiteurs-section { padding: 20px; }
+
+    .traiteur-card { flex-direction: column; }
+
+    .card-img-wrapper {
+        width: 100%;
+        height: 180px;
+    }
+
+    .traiteur-actions {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px 16px;
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .pied-page-top {
+        flex-wrap: wrap;
+        padding: 36px 24px 28px;
+        gap: 24px;
+    }
+}
+
+
+/* ===================================================
+   LOGIN PAGE
+   =================================================== */
+
+.login-wrapper {
+    min-height: calc(100vh - 90px);
+    background-color: #fef6ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 40px 36px;
+}
+
+/* En-tête */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-icon {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.login-icon i {
+    font-size: 24px;
+    color: white;
+}
+
+.login-header h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.login-subtitle {
+    font-size: 13px;
+    color: #999;
+}
+
+/* Message d'erreur */
+.login-container .error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff5f5;
+    color: #c0392b;
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border-left: 3px solid #c0392b;
+}
+
+.login-container .error i {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Groupes de champs */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* Wrapper input + icône */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    font-size: 13px;
+    color: #bbb;
+    pointer-events: none;
+    transition: color 0.2s;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 14px 12px 38px;
+    border: 1.5px solid #e0d8d0;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+.input-wrapper input:focus {
+    border-color: #e67e22;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.12);
+}
+
+.input-wrapper input:focus + .input-icon,
+.input-wrapper:focus-within .input-icon {
+    color: #e67e22;
+}
+
+/* Bouton connexion */
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: #e67e22;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(230, 126, 34, 0.3);
+}
+
+.btn-login:hover {
+    background: #cf6d17;
+    box-shadow: 0 6px 18px rgba(230, 126, 34, 0.4);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+/* Lien créer un compte */
+.footer-link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.footer-link a {
+    color: #e67e22;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.footer-link a:hover {
+    color: #cf6d17;
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE LOGIN ===== */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 22px;
+    }
+
+    .login-header h2 {
+        font-size: 1.4rem;
+    }
+}
+
+
+
+/* ===== FORMULAIRE INSCRIPTION TRAITEUR ===== */
+.form-wrapper {
+    min-height: calc(100vh - 90px);
+    background-color: #fef6ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 40px 36px;
+}
+
+.form-container h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-container .error {
+    background-color: #fff5f5;
+    color: #c0392b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    border-left: 3px solid #c0392b;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e0d8d0;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fafafa;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-container input:focus,
+.form-container textarea:focus,
+.form-container select:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.12);
+    background-color: #fff;
+}
+
+.btn {
+    padding: 13px;
+    background-color: #e67e22;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(230, 126, 34, 0.3);
+}
+
+.btn:hover {
+    background-color: #cf6d17;
+    box-shadow: 0 6px 18px rgba(230, 126, 34, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 30px 22px;
+    }
+
+    .form-container h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* =========================================
+   SECTION DEVENIR TRAITEUR
+========================================= */
+
+.commande {
+  background: url("../images/banner-accueil.jpg");
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pret {
+    text-align: center;
+    max-width: 700px;
+    color: white;
+}
+
+/* TITRE */
+.pret h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+/* TEXTE */
+.pret p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 25px;
+}
+
+/* BOUTON */
+.pret .btn-profil {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #e67e22;
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(230, 126, 34, 0.35);
+}
+
+/* HOVER */
+.pret .btn-profil:hover {
+    background: #cf6d17;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(230, 126, 34, 0.45);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .pret h1 {
+        font-size: 26px;
+    }
+
+    .pret p {
+        font-size: 14px;
+    }
+}
+
+
+/* CONTAINER PRINCIPAL */
+.profil-card {
+    width: 60%;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* NOM */
+.profil-nom {
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* IMAGE */
+.profil-image {
+    width: 100%;
+    max-width: 400px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* INFOS */
+.profil-info {
+    text-align: left;
+    margin-top: 15px;
+}
+
+.profil-info p {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #555;
+}
+
+/* TITRE LABEL */
+.profil-info strong {
+    color: #000;
+}
+
+/* BACKGROUND GLOBAL */
+body {
+    background-color: #f5f5f5;
+}
+
+/* ===== Carte Profil Traiteur - Master Class ===== */
+.profil-card {
+    max-width: 850px;
+    margin: 50px auto;
+    background: linear-gradient(145deg, #ffffff, #e6f0ff);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profil-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.profil-nom {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #1c3c72;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.profil-image {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 30px;
+    border: 6px solid #4da6ff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.profil-image:hover {
+    transform: scale(1.05);
+}
+
+.profil-info {
+    width: 100%;
+    font-size: 1.15rem;
+    color: #2c3e50;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.profil-info p {
+    margin-bottom: 15px;
+    padding-left: 10px;
+    border-left: 4px solid #4da6ff;
+    transition: all 0.3s ease;
+}
+
+.profil-info p:hover {
+    background-color: rgba(77, 166, 255, 0.1);
+    border-left-color: #1c3c72;
+}
+
+.profil-info strong {
+    color: #1c3c72;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .profil-card {
+        padding: 25px 20px;
+    }
+    
+    .profil-nom {
+        font-size: 2rem;
+    }
+
+    .profil-image {
+        width: 180px;
+        height: 180px;
+        border-width: 5px;
+    }
+
+    .profil-info {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profil-card {
+        padding: 20px 15px;
+    }
+
+    .profil-nom {
+        font-size: 1.8rem;
+    }
+
+    .profil-image {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+

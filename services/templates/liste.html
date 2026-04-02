@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Liste des Traiteurs{% endblock %}
+
+{% block content %}
+
+<!-- Section Filtres -->
+<section class="filtres-section">
+    <div class="filtres-container">
+        <strong class="filtres-titre">Filtres</strong>
+        <div class="filtres-controls">
+            <div class="filtre-group">
+                <label>Spécialité</label>
+                <select name="specialites" id="specialites">
+                    <option value="">Toutes les spécialités</option>
+                    <option value="Française">Française</option>
+                    <option value="Japonaise">Japonaise</option>
+                    <option value="Indienne">Indienne</option>
+                    <option value="Sénégalaise">Sénégalaise</option>
+                </select>
+            </div>
+            <div class="filtre-group">
+                <label>Statut</label>
+                <select name="statut" id="statut">
+                    <option value="">Tous les traiteurs</option>
+                    <option value="actif">Actif</option>
+                    <option value="inactif">Inactif</option>
+                </select>
+            </div>
+            <button class="btn-filtrer">
+                <i class="fa-solid fa-filter"></i> Filtrer
+            </button>
+            <button class="btn-reinitialiser">
+                <i class="fa-solid fa-arrows-rotate"></i> Réinitialiser
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Section Liste Traiteurs -->
+<section class="traiteurs-section">
+    <div class="traiteurs-wrapper">
+        {% if traiteurs %}
+            {% for traiteur in traiteurs %}
+            <div class="traiteur-card">
+
+                <!-- Image gauche -->
+                <div class="card-img-wrapper">
+                    {% if traiteur.image %}
+                        <img src="{{ traiteur.image.url }}" alt="{{ traiteur.nomcomplet }}">
+                    {% else %}
+                        <div class="img-placeholder">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    {% endif %}
+                    <span class="badge-verifie">
+                        <i class="fa-solid fa-circle-check"></i> Vérifié
+                    </span>
+                </div>
+
+                <!-- Texte milieu -->
+                <div class="traiteur-info">
+                    <span class="exp">
+                        <span class="d"></span>
+                          {{ traiteur.nomcomplet }}
+                    </span>
+                    <span class="exp">
+                        <span class="dot"></span>
+                          membre depuis {{ traiteur.date_de_creation.year }}
+                    </span>
+                    <p class="traiteur-desc">{{ traiteur.description|truncatewords:4 }}</p>
+                    <div class="spec-block">
+                        <strong>Spécialités :</strong>
+                        <div class="specs">
+                            {% for spec in traiteur.specialites.split %}
+                                <span class="spec-tag">{{ spec }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <span class="tel">
+                        <i class="fa-solid fa-phone"></i>
+                        {{ traiteur.telephone }}
+                    </span>
+                </div>
+
+                <!-- Note + bouton droite -->
+                <div class="traiteur-actions">
+                    <div class="traiteur-note">
+                        <span class="etoile">★</span>
+                        <span>0.0</span>
+                    </div>
+                <a href="{% url 'detail_traiteur' traiteur.id %}" class="btn-profil">
+    Voir le profil
+</a>
+                </div>
+
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="aucun">
+                <i class="fa-solid fa-bowl-food"></i>
+                Aucun traiteur disponible.
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
